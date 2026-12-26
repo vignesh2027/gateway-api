@@ -1640,6 +1640,26 @@ func TestHTTPRouteCORS(t *testing.T) {
 			},
 		},
 		{
+			name:       "Using wildcard and a valid header should be denied",
+			wantErrors: []string{"AllowHeaders cannot contain '*' alongside other headers"},
+			corsfilter: &gatewayv1.HTTPCORSFilter{
+				AllowHeaders: []gatewayv1.HTTPHeaderName{
+					"X-Foo",
+					"*",
+				},
+			},
+		},
+		{
+			name:       "Using an array of valid headers should be accepted",
+			wantErrors: nil,
+			corsfilter: &gatewayv1.HTTPCORSFilter{
+				AllowHeaders: []gatewayv1.HTTPHeaderName{
+					"X-Foo",
+					"X-Bar",
+				},
+			},
+		},
+		{
 			name:       "Using an array of valid methods should be accepted",
 			wantErrors: nil,
 			corsfilter: &gatewayv1.HTTPCORSFilter{

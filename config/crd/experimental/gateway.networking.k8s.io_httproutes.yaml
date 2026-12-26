@@ -553,7 +553,7 @@ spec:
                                       x-kubernetes-list-type: set
                                       x-kubernetes-validations:
                                       - message: AllowHeaders cannot contain '*' alongside
-                                          other methods
+                                          other headers
                                         rule: '!(''*'' in self && self.size() > 1)'
                                     allowMethods:
                                       description: |-
@@ -2114,7 +2114,7 @@ spec:
                                 x-kubernetes-list-type: set
                                 x-kubernetes-validations:
                                 - message: AllowHeaders cannot contain '*' alongside
-                                    other methods
+                                    other headers
                                   rule: '!(''*'' in self && self.size() > 1)'
                               allowMethods:
                                 description: |-
@@ -4930,7 +4930,7 @@ spec:
                                       x-kubernetes-list-type: set
                                       x-kubernetes-validations:
                                       - message: AllowHeaders cannot contain '*' alongside
-                                          other methods
+                                          other headers
                                         rule: '!(''*'' in self && self.size() > 1)'
                                     allowMethods:
                                       description: |-
@@ -6491,7 +6491,7 @@ spec:
                                 x-kubernetes-list-type: set
                                 x-kubernetes-validations:
                                 - message: AllowHeaders cannot contain '*' alongside
-                                    other methods
+                                    other headers
                                   rule: '!(''*'' in self && self.size() > 1)'
                               allowMethods:
                                 description: |-
